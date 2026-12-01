@@ -138,7 +138,6 @@ function drawInkDuo(){
             line(ink.x, ink.y, ink.px, ink.py);
             // inverted line on the y axis
             line(width - ink.x, ink.y, width -  ink.px, ink.py);
-
         }
     }
 }
