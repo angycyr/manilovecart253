@@ -46,6 +46,9 @@ async function setup() {
 
     background('#85ccc6');
     drawParchment();
+
+    setupStrokes();
+    strokeOrder();
 }
 
 
@@ -73,6 +76,10 @@ function keyPressed(){
 
 function mouseReleased(){
     ink.size = 20
+    if (currentStroke < strokes.length - 1) {
+        currentStroke++;
+        strokeOrder();
+    }
 }
 
 // makeds the parchment
@@ -90,18 +97,20 @@ function mouseDragged() {
     // makes ink 'run out'
     ink.size = ink.size - 0.2
 
-    if (!brushSound.playing) {
-        brushSound.start();
-    } else {
-        brushSound.stop();
-    }
-
   if (mouseButton.left) {
    drawInkDuo();
   } else if (mouseButton.right) {
     // keeps bringing up right click button menus (fixed)
     drawInkSolo();
   }
+}
+
+function mousePressed(){
+    if (!brushSound.playing) {
+        brushSound.start();
+    } else {
+        brushSound.stop();
+    }
 }
 
 
@@ -142,3 +151,63 @@ function drawInkDuo(){
     }
 }
 
+let strokes = []
+
+let currentStroke = 0;
+
+function setupStrokes(){
+    strokes = [
+    // house frame (together)
+    [
+        [width/2, 180, 112, 250],
+        [112, 250, 106, 1000],
+        [width/2, 180, width-112, 250],
+        [width-112, 250, width-106, 1000]
+    ],
+
+    // pin 平 (individual)
+    [[270, 361, width-270, 361]],
+    [[258, 400-10, 294, 434-10]],
+    [[407, 426-10, 444, 412-10]],
+    [[244, 450, width-244, 450]],
+    [[width/2, 359, width/2, 597]],
+
+    // an 安
+    [[378, 654, 351, 693]],
+
+    // together
+    [
+        [240, 700, width-240, 700],
+        [215, 729, 240, 700],
+        [width-240, 700, 484, 715]
+    ],
+
+    // individual
+    [[200, 770, width-200, 770]],
+
+    // together
+    [
+        [335, 728, 276, 832],
+        [276, 832, 410, 891]
+    ],
+
+    // individual
+    [[400, 752, 292, 888]]
+];
+}
+function strokeOrder(){
+    push();
+
+    if (currentStroke < strokes.length) {
+        stroke('#837e7e81');
+        strokeWeight(10);
+
+        let currentGroup = strokes[currentStroke];
+
+        for (let s of currentGroup) {
+            line(s[0], s[1], s[2], s[3]);
+        }
+    }
+
+    pop();
+}
