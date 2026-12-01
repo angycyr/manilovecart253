@@ -69,7 +69,7 @@ function keyPressed(){
     } 
     // saves the image
     else if (key === 's') {
-        saveCanvas(talismanNames[talismanNames.length -1], 'png');
+        saveCanvas(talismanNames[floor(random(0, talismanNames.length))], 'png');
         // print(talismanNames[29])
     }
 }
@@ -77,7 +77,7 @@ function keyPressed(){
 function mouseReleased(){
     ink.size = 20
     if (currentStroke < strokes.length - 1) {
-        currentStroke++;
+        currentStroke++;s
         strokeOrder();
     }
 }
@@ -208,6 +208,5 @@ function strokeOrder(){
             line(s[0], s[1], s[2], s[3]);
         }
     }
-
     pop();
 }
