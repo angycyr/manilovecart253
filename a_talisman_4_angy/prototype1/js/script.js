@@ -77,7 +77,7 @@ function keyPressed(){
 function mouseReleased(){
     ink.size = 20
     if (currentStroke < strokes.length - 1) {
-        currentStroke++;s
+        currentStroke++;
         strokeOrder();
     }
 }
