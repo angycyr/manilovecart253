@@ -18,8 +18,9 @@ included features: guided stroke order tutorial, single brush strokes, doubles b
 ## Insperation
 
 this project is heavily inspired by 2 weeks of the creator being sick and daoist talismans! <br>
-![talismanIMG1](https://commons.wikimedia.org/wiki/Special:Redirect/page/107049404) <br>
-![talismanIMG2](https://commons.wikimedia.org/wiki/Special:Redirect/page/475504) <br>
+![talismanIMG1](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Chinese_talisman_for_protection.jpg/960px-Chinese_talisman_for_protection.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20210628110814) <br>
+![talismanIMG2](https://upload.wikimedia.org/wikipedia/commons/6/61/TaoistCharm.JPG?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled&_=200512240939234) <br>
+
 
 during my foggy headspace, i felt so violent ill, that the only seemingly possible solution in getting better seemed to be reaching spiritual enlightenment. while i am an athiest, i am also chinese. religious pratices tend to be very entertwined with my culture. which usually leads to some sort of identity crisis, but in my case, it lead to me making this project! <br>
 
@@ -39,7 +40,7 @@ This bit could include the license you want to apply to your work. For example:
 
 ## Journals
 
-[week9](]journals\entry9.md)
-[week10](journals\entry10.md)
-[week11](journals\entry11.md)
-[week12](journals\entry12.md)
+[week9](].\journals\entry9.md)
+[week10](.\journals\entry10.md)
+[week11](.\journals\entry11.md)
+[week12](.\journals\entry12.md)
