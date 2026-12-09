@@ -13,7 +13,7 @@ let ink = {
     px: 0,
     py: 0,
     size: 20,
-    color: '#ca0505',
+    colour: '#ca0505',
 }
 
 let talismanNames =[
@@ -56,13 +56,23 @@ async function setup() {
  * reads inkPos
 */
 function draw() {
-    inkPos();
+    if (showingWall) {
+        displayWall();
+    } else {
+        inkPos();
+    }
+
+    print(mouseX, mouseY);
+
+    displayWall();
 }
 
 function keyPressed(){
 
      // resets the paper
     if (key === 'r'){
+        showingWall = false;
+
         background('#85ccc6');
         drawParchment();
 
@@ -71,6 +81,10 @@ function keyPressed(){
     else if (key === 's') {
         saveCanvas(talismanNames[floor(random(0, talismanNames.length))], 'png');
         // print(talismanNames[29])
+    }
+
+    else if (key === 'd' && !showingWall) {
+        displayWork();
     }
 }
 
@@ -94,6 +108,11 @@ function drawParchment(){
 
 // draws the ink based on mousebutton.direction
 function mouseDragged() {
+// prevents drawing on the wall
+    if (showingWall) {r
+        return;
+    }
+
     // makes ink 'run out'
     ink.size = ink.size - 0.2
 
@@ -126,12 +145,12 @@ function drawInkSolo(){
     // only draws within the talisman (include previous position)
     if (ink.x > width/2 - 300 && ink.x < width/2 + 300 && ink.y > height/2 - 500 && ink.y < height/2 + 500) {
         if (ink.px > width/2 - 300 && ink.px < width/2 + 300 && ink.py > height/2 - 500 && ink.py < height/2 + 500) {   
-            stroke(ink.color);
+            stroke(ink.colour);
             strokeWeight(ink.size)
             line(ink.x, ink.y, ink.px, ink.py);
         }
     }
-    stroke(ink.color);
+    stroke(ink.colour);
     strokeWeight(ink.size);
     // circle(ink.x, ink.y, ink.size);
     // hmm not continuous enough
@@ -141,7 +160,7 @@ function drawInkDuo(){
     // only draws within the talisman (include previous position)
         if (ink.x > width/2 - 300 && ink.x < width/2 + 300 && ink.y > height/2 - 500 && ink.y < height/2 + 500) {
         if (ink.px > width/2 - 300 && ink.px < width/2 + 300 && ink.py > height/2 - 500 && ink.py < height/2 + 500) {   
-            stroke(ink.color);
+            stroke(ink.colour);
             strokeWeight(ink.size)
             // regular lines
             line(ink.x, ink.y, ink.px, ink.py);
@@ -208,5 +227,127 @@ function strokeOrder(){
             line(s[0], s[1], s[2], s[3]);
         }
     }
+    pop();
+}
+
+const myTalismans =[]
+let showingWall = false;
+
+function displayWork (){
+    const savedTalisman = get(width/2 - 300, height/2 - 500, 600, 1000);
+    myTalismans.push(savedTalisman);
+
+    showingWall = true;
+}
+
+function displayWall() {
+    background('#b9956b');
+
+    drawTable();
+    drawParchmentOnTable();
+    drawInkDishOnTable();
+    drawBrushOnTable(370, 1170);
+    drawBrushStandOnTable(600, 1100);
+
+    for (let i = 0; i < myTalismans.length; i++) {
+
+        let x = 60 + (i % 3) * 220;
+        let y = 100 + floor(i / 3) * 350;
+
+        image(myTalismans[i], x, y, 150, 267);
+    }
+}
+
+function displayTableDecorations(){
+
+}
+
+function drawTable(){
+    push();
+    fill('#85ccc6');
+    stroke('#628683');
+    strokeWeight(4);
+    rect(360, 1200, width, 160);
+    pop();
+}
+
+function drawParchmentOnTable(){
+    push();
+    translate(250, 1210);
+
+    fill('#f0df80');
+    stroke('#b9956b');
+    strokeWeight(4);
+    quad(-50, -25, 50, -25, 70, 30, -70, 30);
+
+    pop();
+}
+
+function drawInkDishOnTable(){
+    push();
+    translate(400, 1180);
+
+    // dish body
+    fill('#34312d');
+    stroke('#1e211f');
+    strokeWeight(3);
+    ellipse(0, 0, 100, 48);
+
+    // inner rim
+    fill('#77736a');
+    ellipse(0, -5, 82, 34);
+
+    // ink
+    stroke('#971717');
+    fill(ink.colour);
+    ellipse(0, -7, 65, 23);
+
+    pop();
+}
+
+function drawBrushOnTable(x,y){
+    push();
+
+    translate(x, y);
+    rotate(0);
+
+    // brush handle
+    fill('#8b542e');
+    stroke('#53351f');
+    strokeWeight(2);
+    rect(0, -55, 13, 100, 4);
+
+    // metal collar
+    noStroke();
+    fill('#b9a47c');
+    rect(0, -5, 16, 12);
+
+    // bristles
+    fill(ink.colour);
+    stroke('#971717');
+    strokeWeight(1);
+    triangle(-7, 0, 7, 0, 0, 38);
+
+    pop();
+}
+
+function drawBrushStandOnTable(x,y){
+    push();
+    translate(x,y);
+
+    fill('#8b542e');
+    stroke('#53351f');
+    strokeWeight(3);
+
+    // base
+    rect(0, 40, 220, 25, 5);
+
+    // supports
+    rect(-90, -5, 18, 100, 3);
+    rect(90, -5, 18, 100, 3);
+
+    // top bar
+    rect(0, -55, 220, 18, 3);
+
     pop();
 }
