@@ -2,7 +2,10 @@
 
 Angy
 
-[View this project online](URL_FOR_THE_RUNNING_PROJECT)
+[View this project online](https://angycyr.github.io/manilovecart253/a_talisman_4_angy/prototype1/index.html)
+
+[repo link](https://github.com/angycyr/manilovecart253/blob/main/a_talisman_4_angy/prototype1/js/script.js)
+
 
 ## Description
 
@@ -13,6 +16,7 @@ This description should help the reader understand what the program is, anything
 This bit should attribute any code, assets or other elements used taken from other sources. For example:
 
 > - This project uses [p5.js](https://p5js.org).
+> - brush stroke sounds is from [pixabay](https://pixabay.com/sound-effects/film-special-effects-brush-83215/) by Reitanna
 
 ## License
 

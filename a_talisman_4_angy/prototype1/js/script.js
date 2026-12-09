@@ -2,7 +2,16 @@
  * An Attempt in Warding of Illness
  * Angy
  * 
- * In this pro- 
+ * project made for 2026 fall cart253
+ * 
+ * its a talisman making simulation. 
+ * 
+ * how to play!
+ * right click for single stroke
+ * left click for double stroke.
+ * r to reset and return to drawing
+ * s to save to pc
+ * d to display the wall of talismans
  */
 
 "use strict";
@@ -53,7 +62,7 @@ async function setup() {
 
 
 /**
- * reads inkPos
+ * reads inkPos and looks for wall event (not really an event)
 */
 function draw() {
     if (showingWall) {
@@ -65,9 +74,10 @@ function draw() {
     // print(mouseX, mouseY);
 }
 
+// handles shortkeys: r for reset, s for save, d for display wall
 function keyPressed(){
 
-     // resets the paper
+     // resets the paper and brings back the drawing ui when on the wall
     if (key === 'r'){
         showingWall = false;
 
@@ -75,7 +85,7 @@ function keyPressed(){
         drawParchment();
 
     } 
-    // saves the image
+    // saves the image (both talisman and display wall)
     else if (key === 's') {
         saveCanvas(talismanNames[floor(random(0, talismanNames.length))], 'png');
         // print(talismanNames[29])
@@ -86,6 +96,7 @@ function keyPressed(){
     }
 }
 
+//resets the ink size and moves to the next stroke
 function mouseReleased(){
     ink.size = 20
     if (currentStroke < strokes.length - 1) {
@@ -122,7 +133,12 @@ function mouseDragged() {
   }
 }
 
+// plays brush sound
 function mousePressed(){
+    if (showingWall) {
+        return;
+    }
+
     if (!brushSound.playing) {
         brushSound.start();
     } else {
@@ -167,7 +183,7 @@ function drawInkDuo(){
         }
     }
 }
-
+// stroke order related vars
 let strokes = []
 
 let currentStroke = 0;
@@ -227,10 +243,13 @@ function strokeOrder(){
     }
     pop();
 }
+// code basically copied 1:1 from a demo pippin showed me in class
 
+// display related vars
 const myTalismans =[]
 let showingWall = false;
 
+// saveds the talisman
 function displayWork (){
     const savedTalisman = get(width/2 - 300, height/2 - 500, 600, 1000);
     myTalismans.push(savedTalisman);
@@ -238,16 +257,17 @@ function displayWork (){
     showingWall = true;
 }
 
+// displays the wall with the talismans
 function displayWall() {
     background('#b8d6e0');
 
-    
-
+    // draws the talismans on the wall
     for (let i = 0; i < myTalismans.length; i++) {
 
         let x = 60 + (i % 3) * 220;
         let y = 100 + floor(i / 3) * 350;
         
+        // to add a border to the talisman
         stroke('#b9956b');
         strokeWeight(4);
         rect(x+75, y+133.5, 150, 267);
@@ -255,10 +275,11 @@ function displayWall() {
         image(myTalismans[i], x, y, 150, 267);
     }
 
+    // decorations
     drawTable();
     displayTableDecorations();
 }
-
+// draws the deco and sets the coords for them
 function displayTableDecorations(){
     drawParchmentOnTable(250, 1210);
     drawInkDishOnTable(400, 1180);
@@ -272,6 +293,7 @@ function displayTableDecorations(){
 }
 
 function drawTable(){
+    // this table is nailed to the floor, thats why it doesn't have a translate feature and its definetly not because i was too lazy
     push();
     fill('#85ccc6');
     stroke('#628683');
@@ -280,10 +302,11 @@ function drawTable(){
     pop();
 }
 
+
 function drawParchmentOnTable(x,y){
     push();
     translate(x, y);
-
+// parchment
     fill('#f0df80');
     stroke('#b9956b');
     strokeWeight(4);
