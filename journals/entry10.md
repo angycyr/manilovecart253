@@ -16,6 +16,9 @@ idk if you want to go back, thats a lot of reading... <br>
 
  i will add the other features another timee! yipeper <br>
 
+  ![banner](../images/IMustHaveDoneSomePrettyMessedUpThingsInMyPastLifeToHaveBeenGivingThisMuchBadLuck.png)
+
+
  
  
  

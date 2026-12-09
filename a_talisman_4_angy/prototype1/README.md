@@ -9,9 +9,21 @@ Angy
 
 ## Description
 
-This project is angie'sw final for cart253 fall semester.
+This project is angie'sw final for cart253 fall semester. <br>
 
-It is a talisman making simulator. The user can experience drawing on parchment with mouse right-click and left-click, resetting the paper with r, saving their work with s, and displaying their talisman with d.
+It is a talisman making simulator. The user can experience drawing on parchment with mouse right-click and left-click, resetting the paper with r, saving their work with s, and displaying their talisman with d. <br>
+
+included features: guided stroke order tutorial, single brush strokes, doubles brush strokes, immersive sounds, saving, an infinite amount of trial and error, no erasing, displaying your first 9 proudest works on a wall, a decorated and clear desk, and a sense of acheivement! <br>
+
+## Insperation
+
+this project is heavily inspired by 2 weeks of the creator being sick and daoist talismans! <br>
+![talismanIMG1](https://commons.wikimedia.org/wiki/Special:Redirect/page/107049404) <br>
+![talismanIMG2](https://commons.wikimedia.org/wiki/Special:Redirect/page/475504) <br>
+
+during my foggy headspace, i felt so violent ill, that the only seemingly possible solution in getting better seemed to be reaching spiritual enlightenment. while i am an athiest, i am also chinese. religious pratices tend to be very entertwined with my culture. which usually leads to some sort of identity crisis, but in my case, it lead to me making this project! <br>
+
+i find their colours, shape, character to be so unique and striking. there's symmetry and symbolism embeded in everystroke. calligraphy itself in a respected and meticulous practice. faith, self-preservation, goodness. so much to unpack with talismans. and i, who has bad handwritting and is decently disconnected with my culture due to being an immigrant, am about lovingly but also inadequately represent all of that! <br>
 
 
 ## Attribution
@@ -24,3 +36,10 @@ It is a talisman making simulator. The user can experience drawing on parchment 
 This bit could include the license you want to apply to your work. For example:
 
 > This project is licensed under a Creative Commons Attribution ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)) license with the exception of libraries and other components with their own licenses.
+
+## Journals
+
+[week9](]journals\entry9.md)
+[week10](journals\entry10.md)
+[week11](journals\entry11.md)
+[week12](journals\entry12.md)
