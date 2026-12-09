@@ -40,7 +40,7 @@ This bit could include the license you want to apply to your work. For example:
 
 ## Journals
 
-[week9](]..\journals\entry9.md)
-[week10](..\journals\entry10.md)
-[week11](..\journals\entry11.md)
-[week12](..\journals\entry12.md)
+[week9](https://github.com/angycyr/manilovecart253/blob/main/journals/entry9.md)
+[week10](https://github.com/angycyr/manilovecart253/blob/main/journals/entry10.md)
+[week11](https://github.com/angycyr/manilovecart253/blob/main/journals/entry11.md)
+[week12](https://github.com/angycyr/manilovecart253/blob/main/journals/entry12.md)

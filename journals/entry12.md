@@ -1,6 +1,6 @@
 # Week 12
 
-[back to ReadME](a_talisman_4_angy\prototype1\README.md) <br>
+[back to ReadME](https://github.com/angycyr/manilovecart253/tree/main/a_talisman_4_angy/prototype1) <br>
 idk if you want to go back, thats a lot of reading... <br>
  
  ## final bit of lavalling
