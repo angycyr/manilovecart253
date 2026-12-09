@@ -62,9 +62,7 @@ function draw() {
         inkPos();
     }
 
-    print(mouseX, mouseY);
-
-    displayWall();
+    // print(mouseX, mouseY);
 }
 
 function keyPressed(){
@@ -241,25 +239,36 @@ function displayWork (){
 }
 
 function displayWall() {
-    background('#b9956b');
+    background('#b8d6e0');
 
-    drawTable();
-    drawParchmentOnTable();
-    drawInkDishOnTable();
-    drawBrushOnTable(370, 1170);
-    drawBrushStandOnTable(600, 1100);
+    
 
     for (let i = 0; i < myTalismans.length; i++) {
 
         let x = 60 + (i % 3) * 220;
         let y = 100 + floor(i / 3) * 350;
+        
+        stroke('#b9956b');
+        strokeWeight(4);
+        rect(x+75, y+133.5, 150, 267);
 
         image(myTalismans[i], x, y, 150, 267);
     }
+
+    drawTable();
+    displayTableDecorations();
 }
 
 function displayTableDecorations(){
-
+    drawParchmentOnTable(250, 1210);
+    drawInkDishOnTable(400, 1180);
+    drawBrushStandOnTable(600, 1100);
+    drawBrushOnTable(530, 1135, ink.colour);
+    drawBrushOnTable(560, 1135, '#1d1b1d');
+    drawBrushOnTable(590, 1135, '#b9a47c');
+    drawBrushOnTable(620, 1135, '#b9a47c');
+    drawBrushOnTable(650, 1135, '#b9a47c');
+    drawBrushOnTable(680, 1135, '#b9a47c');
 }
 
 function drawTable(){
@@ -271,9 +280,9 @@ function drawTable(){
     pop();
 }
 
-function drawParchmentOnTable(){
+function drawParchmentOnTable(x,y){
     push();
-    translate(250, 1210);
+    translate(x, y);
 
     fill('#f0df80');
     stroke('#b9956b');
@@ -283,9 +292,9 @@ function drawParchmentOnTable(){
     pop();
 }
 
-function drawInkDishOnTable(){
+function drawInkDishOnTable(x,y){
     push();
-    translate(400, 1180);
+    translate(x, y);
 
     // dish body
     fill('#34312d');
@@ -305,7 +314,7 @@ function drawInkDishOnTable(){
     pop();
 }
 
-function drawBrushOnTable(x,y){
+function drawBrushOnTable(x,y, colour){
     push();
 
     translate(x, y);
@@ -323,9 +332,7 @@ function drawBrushOnTable(x,y){
     rect(0, -5, 16, 12);
 
     // bristles
-    fill(ink.colour);
-    stroke('#971717');
-    strokeWeight(1);
+    fill(colour);
     triangle(-7, 0, 7, 0, 0, 38);
 
     pop();
